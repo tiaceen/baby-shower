@@ -1195,7 +1195,7 @@
   <div id="attendOverlayBg" onclick="closeAttendOverlay()" style="position:absolute;inset:0;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:rgba(255,243,239,0.45);"></div>
   <div id="attendOverlayCard" style="position:relative;z-index:1;background:rgba(255,249,247,0.97);border-radius:20px;box-shadow:0 8px 48px rgba(58,37,32,0.18),0 1.5px 0 rgba(212,145,127,0.18);padding:44px 40px 40px;width:min(92vw,520px);max-height:80vh;overflow-y:auto;animation:overlayIn 0.3s cubic-bezier(0.25,0.46,0.45,0.94);">
     <button onclick="closeAttendOverlay()" aria-label="Close" style="position:absolute;top:14px;right:16px;background:none;border:none;cursor:pointer;font-size:18px;color:var(--fg-soft);line-height:1;padding:4px;">✕</button>
-    <p style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--fg-soft);margin:0 0 32px;text-align:center;">Join the Celebration</p>
+    <p style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--fg-soft);margin:0 0 32px;text-align:center;">Join the Celebration</p><p id="overlayGreeting" style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--fg-soft);margin:0 0 32px;text-align:center;">Join the Celebration</p>    
     <div class="party-size-row" id="partySizeRowModal" style="margin-bottom:32px;">
       <span class="party-size-label" data-i18n="guests_label">Guests</span>
       <div class="party-stepper">
@@ -1303,9 +1303,9 @@
           <span class="material-symbols-outlined" style="font-size:22px">local_parking</span>
         </div>
         <div class="detail-content">
-          <p class="detail-label">Parking</p>
-          <p class="detail-value">Free Parking</p>
-          <p class="detail-sub">Large lot available next to the venue</p>
+          <p class="detail-label" data-i18n="parking_label">Parking</p>
+          <p class="detail-value" data-i18n="parking_value">Free Parking</p>
+          <p class="detail-sub" data-i18n="parking_sub">Large lot available next to the venue</p>
         </div>
       </div>
 
@@ -1315,10 +1315,10 @@
           <span style="font-size:22px;line-height:1;">🎟</span>
         </div>
         <div class="detail-content">
-          <p class="detail-label">Diaper Raffle</p>
-          <p class="detail-value">Bring a Diaper Pack, Win a Prize!</p>
-          <p class="detail-sub">Each pack of diapers = one raffle entry. More packs, more chances to win!</p>
-          <p class="detail-sub">Any diaper size welcome.</p>
+          <p class="detail-label" data-i18n="raffle_label">Diaper Raffle</p>
+          <p class="detail-value" data-i18n="raffle_value">Bring a Diaper Pack, Win a Prize!</p>
+          <p class="detail-sub" data-i18n="raffle_sub1">Each pack of diapers = one raffle entry. More packs, more chances to win!</p>
+          <p class="detail-sub" data-i18n="raffle_sub2">Any diaper size welcome.</p>
         </div>
       </div>
 
@@ -1331,7 +1331,7 @@
 <section class="registry-outer-section post-open-section" id="registryOuterSection" aria-label="Registry">
   <div class="guest-outer-heading-row">
     <span class="guest-outer-ornament">✦</span>
-    <h2 class="guest-outer-heading">Registry</h2>
+    <h2 class="guest-outer-heading" data-i18n="registry_label">Registry</h2>
     <span class="guest-outer-ornament">✦</span>
   </div>
   <div class="registry-list">
@@ -2060,6 +2060,8 @@
     document.getElementById('rsvpNotesModal').value = '';
     document.getElementById('rsvpEmailModal').value = '';
     document.getElementById('guestNamesRowModal').innerHTML = '';
+    var name = document.getElementById('rsvpName').value.trim();
+    document.getElementById('overlayGreeting').textContent = name ? '✦ ' + name + ' ✦' : 'Join the Celebration';
     var overlay = document.getElementById('attendOverlay');
     overlay.style.display = 'flex';
     document.body.style.overflow = 'hidden';
@@ -2171,6 +2173,13 @@
       registry_label: "Registry",
       registry_value: "Coming Soon",
       registry_sub: "We'll share the link here",
+      parking_label: "Parking",
+      parking_value: "Free Parking",
+      parking_sub: "Large lot available next to the venue",
+      raffle_label: "Diaper Raffle",
+      raffle_value: "Bring a Diaper Pack, Win a Prize!",
+      raffle_sub1: "Each pack of diapers = one raffle entry. More packs, more chances to win!",
+      raffle_sub2: "Any diaper size welcome.",
       footer_hosted: 'Hosted with love by <em>Cynthia &amp; Adrian</em>',
       guests_attending: function(n) { return n === 1 ? '1 Guest Attending' : n + ' Guests Attending'; },
       guest_n_placeholder: function(n) { return 'Guest ' + n + ' name'; },
@@ -2217,6 +2226,13 @@
       registry_label: "Lista de regalos",
       registry_value: "Próximamente",
       registry_sub: "Compartiremos el enlace aquí",
+      parking_label: "Estacionamiento",
+      parking_value: "Estacionamiento Gratis",
+      parking_sub: "Amplio estacionamiento disponible junto al lugar",
+      raffle_label: "Rifa de Pañales",
+      raffle_value: "¡Trae un paquete de pañales y gana un premio!",
+      raffle_sub1: "Cada paquete de pañales = una entrada a la rifa. ¡Más paquetes, más oportunidades!",
+      raffle_sub2: "Se aceptan todas las tallas de pañales.",
       footer_hosted: 'Con mucho amor de <em>Cynthia &amp; Adrian</em>',
       guests_attending: function(n) { return n === 1 ? '1 Invitada Confirmada' : n + ' Invitadas Confirmadas'; },
       guest_n_placeholder: function(n) { return 'Nombre del invitado ' + n; },
