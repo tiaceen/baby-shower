@@ -2078,7 +2078,8 @@
     const btn = document.getElementById('btnConfirmModal');
 
     btn.disabled = true;
-    statusEl.textContent = t('rsvp_saving');
+    btn.textContent = '✦ Saving…';
+    statusEl.textContent = '';
 
     const docId = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     const guests = modalPartySize;
@@ -2108,10 +2109,12 @@
       statusEl.textContent = tf('rsvp_success_attending')(extra);
       nameInput.value = '';
       btn.disabled = false;
+      btn.textContent = t('confirm_rsvp');
       closeAttendOverlay();
     } catch(e) {
       statusEl.textContent = t('rsvp_error');
       btn.disabled = false;
+      btn.textContent = t('confirm_rsvp');
     }
     writing = false;
   }
