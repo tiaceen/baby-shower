@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Baby Shower</title>
+<title>Evelyn Baby Shower</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩷</text></svg>">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alata&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0&family=Ms+Madi&display=swap">
@@ -569,8 +569,8 @@
     background: var(--white);
     color: var(--fg);
     font-family: var(--font-serif);
-    font-size: 16px;
-    padding: 10px 14px;
+    font-size: 18px;
+    padding: 14px 16px;
     text-align: center;
     outline: none;
     transition: border-color 0.2s;
@@ -681,6 +681,21 @@
   .btn-icon {
     font-size: 9px;
     opacity: 0.8;
+  }
+  @keyframes btn-spin {
+    to { transform: rotate(360deg); }
+  }
+  .btn-spinner {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    border: 2px solid rgba(0,0,0,0.15);
+    border-top-color: rgba(0,0,0,0.5);
+    border-radius: 50%;
+    animation: btn-spin 0.7s linear infinite;
+    vertical-align: middle;
+    margin-left: 6px;
+    flex-shrink: 0;
   }
 
   .rsvp-status {
@@ -811,7 +826,7 @@
     to   { opacity: 1; transform: translateY(0) scale(1); }
   }
   .party-size-label {
-    font-size: 10px;
+    font-size: 13px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--fg-soft);
@@ -825,8 +840,8 @@
     overflow: hidden;
   }
   .step-btn {
-    width: 30px;
-    height: 30px;
+    width: 40px;
+    height: 40px;
     border: none;
     background: var(--white);
     color: var(--blush-deep);
@@ -843,7 +858,7 @@
   .step-btn:active { background: rgba(212,145,127,0.3); }
   .step-btn:disabled { opacity: 0.35; cursor: default; }
   .step-count {
-    min-width: 32px;
+    min-width: 40px;
     text-align: center;
     font-family: var(--font-serif);
     font-size: 18px;
@@ -907,10 +922,10 @@
   }
   .guest-pill {
     font-family: var(--font-serif);
-    font-size: 15px;
+    font-size: 18px;
     font-style: italic;
     color: var(--fg-soft);
-    padding: 6px 16px;
+    padding: 9px 20px;
     border: 1px solid rgba(200,164,90,0.3);
     border-radius: 20px;
     background: rgba(242,207,200,0.15);
@@ -990,7 +1005,7 @@
 
 <div id="tapOpenBtn" style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:100;background:inherit;pointer-events:none;">
   <h1 style="font-family:'Cormorant Garamond',serif;font-size:32px;letter-spacing:0.08em;color:#7a5550;margin:0;text-align:center;pointer-events:none;font-weight:400;" data-i18n="opening_header">Our little one is on the way</h1>
-  <p style="font-family:'Alata',sans-serif;font-size:clamp(12px,3vw,18px);font-weight:300;letter-spacing:0.1em;color:#7a5550;margin:0;text-align:center;pointer-events:none;" data-i18n="opening_subheader">You are invited to celebrate Cynthia's baby shower</p>
+  <p style="font-family:'Alata',sans-serif;font-size:clamp(18px,4vw,24px);font-weight:300;letter-spacing:0.1em;color:#7a5550;margin:0;text-align:center;pointer-events:none;" data-i18n="opening_subheader">You are invited to celebrate Cynthia's baby shower</p>
   <div id="envelopeClickable" style="width:min(350px,100%);opacity:0.9;transition:transform 0.3s ease;cursor:pointer;pointer-events:auto;filter:drop-shadow(0 2px 16px rgba(58,37,32,0.10));style="animation:envPulse 3s ease-in-out infinite;" onmouseover="this.style.animationPlayState='paused';this.style.transform='rotate(-2deg) scale(1.05)'" onmouseout="this.style.animationPlayState='running';this.style.transform=''"><img src="envelope-graphic.png" alt="envelope" style="width:100%;display:block;"></div>
 
   <button style="font-family:'Jost',sans-serif;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;background:rgba(255,249,247,0.9);border:1.5px solid #d4917f;border-radius:999px;padding:12px 28px;color:#7a5550;cursor:pointer;backdrop-filter:blur(4px);box-shadow:0 2px 16px rgba(58,37,32,0.10);pointer-events:auto;transition:background 0.25s ease,transform 0.25s ease,box-shadow 0.25s ease;animation:btnBob 2.5s ease-in-out infinite;" onmouseover="this.style.animationPlayState='paused';this.style.background='#efd3c8';this.style.transform='scale(1.04)';this.style.boxShadow='0 4px 24px rgba(58,37,32,0.18)';" onmouseout="this.style.animationPlayState='running';this.style.background='rgba(255,249,247,0.9)';this.style.transform='';this.style.boxShadow='0 2px 16px rgba(58,37,32,0.10)';" data-i18n="tap_to_open">Tap to Open ✦</button>
@@ -1158,7 +1173,7 @@
     <p class="rsvp-deadline" data-i18n="rsvp_deadline">Kindly respond by February 1, 2027</p>
     <div class="rsvp-form" id="rsvpForm">
       <input type="text" id="rsvpName" class="rsvp-name-input" placeholder="Your name" data-i18n-placeholder="name_placeholder" maxlength="60" autocomplete="off" aria-label="Your name"/>
-      <div class="party-size-row" id="partySizeRow" hidden>
+      <div class="party-size-row" id="partySizeRow" style="margin-top:16px;">
         <span class="party-size-label" data-i18n="guests_label">Guests</span>
         <div class="party-stepper">
           <button class="step-btn" id="btnMinus" onclick="adjustParty(-1)" aria-label="Remove guest">−</button>
@@ -1167,64 +1182,18 @@
         </div>
         <span class="party-size-hint" id="partySizeHint">1 guest</span>
       </div>
-      <div class="guest-names-row" id="guestNamesRow"></div>
-      <div class="diet-row" id="dietRow">
-        <span class="diet-label" data-i18n="diet_label">Dietary preference?</span>
-        <div class="diet-chips">
-          <button type="button" class="diet-chip" id="chipNone" onclick="toggleDiet('none')" data-i18n="diet_none">No preference</button>
-          <button type="button" class="diet-chip" id="chipVeg" onclick="toggleDiet('vegetarian')" data-i18n="diet_veg">🌿 Vegetarian</button>
-          <button type="button" class="diet-chip" id="chipVegan" onclick="toggleDiet('vegan')" data-i18n="diet_vegan">🌱 Vegan</button>
-        </div>
+      <div id="emailRow" style="display:flex;flex-direction:column;gap:8px;margin-top:16px;">
+        <input type="email" id="rsvpEmail" class="rsvp-name-input" placeholder="Email for confirmation (optional)" maxlength="120" autocomplete="email"/>
       </div>
-      <div class="notes-row" id="notesRow">
-        <span class="diet-label" data-i18n="notes_label">Anything you'd like us to know?</span>
-        <textarea id="rsvpNotes" class="rsvp-notes-input" placeholder="Notes (optional)" data-i18n-placeholder="notes_placeholder" maxlength="300" rows="2"></textarea>
+      <div class="rsvp-buttons" style="margin-top:24px;">
+        <button class="rsvp-btn attend" id="btnAttend" onclick="submitRsvpInline('attending')"><span class="btn-icon">✦</span> <span data-i18n="will_attend">Will Attend</span></button>
+        <button class="rsvp-btn decline" id="btnDecline" onclick="submitRsvpInline('declined')" data-i18n="will_not_attend">Will Not Attend</button>
       </div>
-      <div class="rsvp-buttons">
-        <button class="rsvp-btn attend" id="btnAttend" onclick="handleAttend()"><span class="btn-icon">✦</span> <span data-i18n="will_attend">Will Attend</span></button>
-        <button class="rsvp-btn decline" id="btnDecline" onclick="submitRsvp('declined')" data-i18n="will_not_attend">Will Not Attend</button>
-      </div>
-      <button class="rsvp-btn attend confirm-btn" id="btnConfirm" onclick="submitRsvp('attending')" hidden data-i18n="confirm_rsvp">Confirm RSVP ✦</button>
       <p class="rsvp-status" id="rsvpStatus" aria-live="polite"></p>
     </div>
   </div>
 </section>
 
-<!-- ── ATTEND OVERLAY ── -->
-<div id="attendOverlay" style="display:none;position:fixed;inset:0;z-index:999;align-items:center;justify-content:center;">
-  <div id="attendOverlayBg" onclick="closeAttendOverlay()" style="position:absolute;inset:0;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:rgba(255,243,239,0.45);"></div>
-  <div id="attendOverlayCard" style="position:relative;z-index:1;background:rgba(255,249,247,0.97);border-radius:20px;box-shadow:0 8px 48px rgba(58,37,32,0.18),0 1.5px 0 rgba(212,145,127,0.18);padding:44px 40px 40px;width:min(92vw,520px);max-height:80vh;overflow-y:auto;animation:overlayIn 0.3s cubic-bezier(0.25,0.46,0.45,0.94);">
-    <button onclick="closeAttendOverlay()" aria-label="Close" style="position:absolute;top:14px;right:16px;background:none;border:none;cursor:pointer;font-size:18px;color:var(--fg-soft);line-height:1;padding:4px;">✕</button>
-    <p style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--fg-soft);margin:0 0 32px;text-align:center;">Join the Celebration</p><p id="overlayGreeting" style="font-family:'Jost',sans-serif;font-size:0.9rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--fg-soft);margin:0 0 32px;text-align:center;">Join the Celebration</p>    
-    <div class="party-size-row" id="partySizeRowModal" style="margin-bottom:32px;">
-      <span class="party-size-label" data-i18n="guests_label">Guests</span>
-      <div class="party-stepper">
-        <button class="step-btn" id="btnMinusModal" onclick="adjustPartyModal(-1)" aria-label="Remove guest">−</button>
-        <span class="step-count" id="partyCountModal">1</span>
-        <button class="step-btn" id="btnPlusModal" onclick="adjustPartyModal(1)" aria-label="Add guest">+</button>
-      </div>
-      <span class="party-size-hint" id="partySizeHintModal">1 guest</span>
-    </div>
-    <div class="guest-names-row" id="guestNamesRowModal"></div>
-    <div id="emailRowModal" style="display:flex;flex-direction:column;gap:8px;margin-bottom:32px;">
-      <span class="diet-label" style="text-align:center;">Email for confirmation</span>
-      <input type="email" id="rsvpEmailModal" class="rsvp-notes-input" style="font-size:15px;padding:12px 16px;border-radius:12px;resize:none;height:auto;" placeholder="your@email.com" maxlength="120" autocomplete="email"/>
-    </div>
-    <div class="diet-row visible" id="dietRowModal" style="display:flex;margin-bottom:32px;">
-      <span class="diet-label" data-i18n="diet_label">Dietary preference?</span>
-      <div class="diet-chips">
-        <button type="button" class="diet-chip" id="chipNoneModal" onclick="toggleDietModal('none')" data-i18n="diet_none">No preference</button>
-        <button type="button" class="diet-chip" id="chipVegModal" onclick="toggleDietModal('vegetarian')" data-i18n="diet_veg">🌿 Vegetarian</button>
-        <button type="button" class="diet-chip" id="chipVeganModal" onclick="toggleDietModal('vegan')" data-i18n="diet_vegan">🌱 Vegan</button>
-      </div>
-    </div>
-    <div class="notes-row visible" id="notesRowModal" style="display:flex;margin-bottom:32px;">
-      <span class="diet-label" data-i18n="notes_label">Anything you'd like us to know?</span>
-      <textarea id="rsvpNotesModal" class="rsvp-notes-input" placeholder="Notes (optional)" data-i18n-placeholder="notes_placeholder" maxlength="300" rows="2"></textarea>
-    </div>
-    <button class="rsvp-btn attend confirm-btn" id="btnConfirmModal" onclick="submitRsvpModal()" style="width:100%;margin-top:0;" data-i18n="confirm_rsvp">Confirm RSVP</button>
-  </div>
-</div>
 
 <!-- ── RSVP DATA (embedded, updated on each submission) ── -->
 
@@ -1805,7 +1774,7 @@
   })();
 
   // ── RSVP via Google Apps Script ──
-  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwypI3xLntZn-f1hjz9APiyLiI78V3zAKQDsGtP0se7IoX1pXaO3euSUsV5u9egWVlJFQ/exec'; // ← paste your deployed web app URL
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby5ju9jo7w5i7NjymPmr0iQSo3CVERTHP4b_Y0oQjrnmkTASEVHApolcbV2zDnuSnjc7A/exec'; // ← paste your deployed web app URL
   let writing = false;
 
   // Track local RSVPs for instant feedback
@@ -1890,11 +1859,32 @@
   // Load guests on page load
   loadGuestsFromSheet();
 
-  async function submitRsvp(status) {
+  // ── PARTY SIZE STEPPER ──
+  let partySize = 1;
+  // Read ?max= from URL; solo invite = 1 (no stepper), group invite = up to 8
+  const urlMax = parseInt(new URLSearchParams(window.location.search).get('max')) || 1;
+  const MAX_PARTY = Math.min(Math.max(urlMax, 1), 8);
+
+  // Hide stepper for solo invites
+  if (MAX_PARTY <= 1) {
+    document.getElementById('partySizeRow').style.display = 'none';
+  }
+
+  function adjustParty(delta) {
+    partySize = Math.min(MAX_PARTY, Math.max(1, partySize + delta));
+    document.getElementById('partyCount').textContent = partySize;
+    document.getElementById('partySizeHint').textContent = partySize === 1 ? (currentLang === 'es' ? '1 invitado' : '1 guest') : partySize + (currentLang === 'es' ? ' invitados' : ' guests');
+    document.getElementById('btnMinus').disabled = partySize <= 1;
+    document.getElementById('btnPlus').disabled = partySize >= MAX_PARTY;
+  }
+
+  async function submitRsvpInline(status) {
     if (writing) return;
     const nameInput = document.getElementById('rsvpName');
     const name = nameInput.value.trim();
     const statusEl = document.getElementById('rsvpStatus');
+    const btnAttend = document.getElementById('btnAttend');
+    const btnDecline = document.getElementById('btnDecline');
 
     if (!name) {
       nameInput.focus();
@@ -1902,43 +1892,28 @@
       return;
     }
 
-    // Reset UI to initial state
-    function resetAttendUI() {
-      document.getElementById('btnConfirm').hidden = true;
-      document.getElementById('btnAttend').hidden = false;
-      document.getElementById('btnDecline').hidden = false;
-      document.getElementById('partySizeRow').hidden = true;
-      document.getElementById('dietRow').classList.remove('visible');
-      document.getElementById('notesRow').classList.remove('visible');
-      document.getElementById('rsvpNotes').value = '';
-      dietChoice = null;
-      document.getElementById('chipNone').classList.remove('selected');
-      document.getElementById('chipVeg').classList.remove('selected');
-      document.getElementById('chipVegan').classList.remove('selected');
-      partySize = 1;
-      adjustParty(0);
-    }
-
     writing = true;
-    document.getElementById('btnConfirm').disabled = true;
-    document.getElementById('btnDecline').disabled = true;
-    statusEl.textContent = t('rsvp_saving');
+    btnAttend.disabled = true;
+    btnDecline.disabled = true;
+    // Add spinner to whichever button was clicked
+    const activeBtn = status === 'attending' ? btnAttend : btnDecline;
+    const spinner = document.createElement('span');
+    spinner.className = 'btn-spinner';
+    spinner.id = 'btnSpinner';
+    activeBtn.appendChild(spinner);
+    statusEl.textContent = '';
 
     const guests = status === 'attending' ? partySize : 0;
-    const guestNames = [];
-    document.querySelectorAll('.guest-name-input').forEach(function(el) {
-      if (el.value.trim()) guestNames.push(el.value.trim());
-    });
-    const notes = (document.getElementById('rsvpNotes').value || '').trim();
+    const email = (document.getElementById('rsvpEmail').value || '').trim();
     const entry = {
       name: name,
       status: status,
       guests: guests,
-      diet: dietChoice || 'none',
-      guestNames: guestNames.join(', '),
-      notes: notes,
+      diet: 'none',
+      email: email,
       submittedAt: new Date().toISOString()
     };
+
     try {
       await saveRsvp(entry);
       loadGuestsFromSheet();
@@ -1949,190 +1924,18 @@
         statusEl.textContent = t('rsvp_success_declined');
       }
       nameInput.value = '';
-      resetAttendUI();
+      document.getElementById('rsvpEmail').value = '';
+      partySize = 1;
+      adjustParty(0);
     } catch(e) {
       statusEl.textContent = t('rsvp_error');
     }
 
     writing = false;
-    document.getElementById('btnConfirm').disabled = false;
-    document.getElementById('btnDecline').disabled = false;
-  }
-
-  // ── PARTY SIZE STEPPER ──
-  let partySize = 1;
-  const MAX_PARTY = 8;
-  let dietChoice = null; // 'vegetarian' | 'vegan' | null
-
-  function toggleDiet(choice) {
-    dietChoice = dietChoice === choice ? null : choice;
-    document.getElementById('chipNone').classList.toggle('selected', dietChoice === 'none');
-    document.getElementById('chipVeg').classList.toggle('selected', dietChoice === 'vegetarian');
-    document.getElementById('chipVegan').classList.toggle('selected', dietChoice === 'vegan');
-  }
-
-  function adjustParty(delta) {
-    partySize = Math.min(MAX_PARTY, Math.max(1, partySize + delta));
-    document.getElementById('partyCount').textContent = partySize;
-    document.getElementById('partySizeHint').textContent = partySize === 1 ? (currentLang === 'es' ? '1 invitado' : '1 guest') : partySize + (currentLang === 'es' ? ' invitados' : ' guests');
-    document.getElementById('btnMinus').disabled = partySize <= 1;
-    document.getElementById('btnPlus').disabled = partySize >= MAX_PARTY;
-    // Update guest name fields (shown for guests 2+)
-    const row = document.getElementById('guestNamesRow');
-    // preserve existing values
-    const existing = {};
-    row.querySelectorAll('.guest-name-input').forEach(function(el) { existing[el.dataset.idx] = el.value; });
-    row.innerHTML = '';
-    if (partySize > 1) {
-      for (let i = 2; i <= partySize; i++) {
-        const wrap = document.createElement('div');
-        const lbl = document.createElement('div');
-        lbl.className = 'guest-name-label';
-        lbl.dataset.idx = i;
-        lbl.textContent = tf('guest_n_label')(i);
-        const inp = document.createElement('input');
-        inp.type = 'text';
-        inp.className = 'guest-name-input';
-        inp.dataset.idx = i;
-        inp.placeholder = tf('guest_n_placeholder')(i);
-        inp.maxLength = 60;
-        inp.value = existing[i] || '';
-        wrap.appendChild(lbl);
-        wrap.appendChild(inp);
-        row.appendChild(wrap);
-      }
-    }
-  }
-
-  // ── MODAL PARTY SIZE ──
-  let modalPartySize = 1;
-  let modalDietChoice = null;
-
-  function adjustPartyModal(delta) {
-    modalPartySize = Math.min(MAX_PARTY, Math.max(1, modalPartySize + delta));
-    document.getElementById('partyCountModal').textContent = modalPartySize;
-    document.getElementById('partySizeHintModal').textContent = modalPartySize === 1 ? (currentLang === 'es' ? '1 invitado' : '1 guest') : modalPartySize + (currentLang === 'es' ? ' invitados' : ' guests');
-    document.getElementById('btnMinusModal').disabled = modalPartySize <= 1;
-    document.getElementById('btnPlusModal').disabled = modalPartySize >= MAX_PARTY;
-    const row = document.getElementById('guestNamesRowModal');
-    const existing = {};
-    row.querySelectorAll('.guest-name-input').forEach(function(el) { existing[el.dataset.idx] = el.value; });
-    row.innerHTML = '';
-    if (modalPartySize > 1) {
-      for (let i = 2; i <= modalPartySize; i++) {
-        const wrap = document.createElement('div');
-        const lbl = document.createElement('div');
-        lbl.className = 'guest-name-label';
-        lbl.dataset.idx = i;
-        lbl.textContent = tf('guest_n_label')(i);
-        const inp = document.createElement('input');
-        inp.type = 'text';
-        inp.className = 'guest-name-input';
-        inp.dataset.idx = i;
-        inp.placeholder = tf('guest_n_placeholder')(i);
-        inp.maxLength = 60;
-        inp.value = existing[i] || '';
-        wrap.appendChild(lbl);
-        wrap.appendChild(inp);
-        row.appendChild(wrap);
-      }
-    }
-  }
-
-  function toggleDietModal(choice) {
-    modalDietChoice = modalDietChoice === choice ? null : choice;
-    document.getElementById('chipNoneModal').classList.toggle('selected', modalDietChoice === 'none');
-    document.getElementById('chipVegModal').classList.toggle('selected', modalDietChoice === 'vegetarian');
-    document.getElementById('chipVeganModal').classList.toggle('selected', modalDietChoice === 'vegan');
-  }
-
-  function openAttendOverlay() {
-    // reset modal state
-    modalPartySize = 1;
-    modalDietChoice = null;
-    document.getElementById('partyCountModal').textContent = '1';
-    document.getElementById('partySizeHintModal').textContent = '1 guest';
-    document.getElementById('btnMinusModal').disabled = true;
-    document.getElementById('btnPlusModal').disabled = false;
-    document.getElementById('chipNoneModal').classList.remove('selected');
-    document.getElementById('chipVegModal').classList.remove('selected');
-    document.getElementById('chipVeganModal').classList.remove('selected');
-    document.getElementById('rsvpNotesModal').value = '';
-    document.getElementById('rsvpEmailModal').value = '';
-    document.getElementById('guestNamesRowModal').innerHTML = '';
-    var name = document.getElementById('rsvpName').value.trim();
-    document.getElementById('overlayGreeting').textContent = name ? '✦ ' + name + ' ✦' : 'Join the Celebration';
-    var overlay = document.getElementById('attendOverlay');
-    overlay.style.display = 'flex';
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeAttendOverlay() {
-    var overlay = document.getElementById('attendOverlay');
-    overlay.style.display = 'none';
-    document.body.style.overflow = '';
-  }
-
-  async function submitRsvpModal() {
-    if (writing) return;
-    const nameInput = document.getElementById('rsvpName');
-    const name = nameInput.value.trim();
-    const statusEl = document.getElementById('rsvpStatus');
-    const btn = document.getElementById('btnConfirmModal');
-
-    btn.disabled = true;
-    btn.textContent = '✦ Saving…';
-    statusEl.textContent = '';
-
-    const docId = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    const guests = modalPartySize;
-    const guestNames = [];
-    document.querySelectorAll('#guestNamesRowModal .guest-name-input').forEach(function(el) {
-      if (el.value.trim()) guestNames.push(el.value.trim());
-    });
-    const notes = (document.getElementById('rsvpNotesModal').value || '').trim();
-    const email = (document.getElementById('rsvpEmailModal').value || '').trim();
-    const payload = {
-      name: name,
-      status: 'attending',
-      guests: guests,
-      diet: modalDietChoice || 'none',
-      updatedAt: Date.now()
-    };
-    if (guestNames.length) payload.guestNames = guestNames;
-    if (notes) payload.notes = notes;
-    if (email) payload.email = email;
-
-    writing = true;
-    const entry = Object.assign({ submittedAt: new Date().toISOString() }, payload);
-    try {
-      await saveRsvp(entry);
-      loadGuestsFromSheet();
-      const extra = guests > 1 ? tf('party_of')(guests) : '';
-      statusEl.textContent = tf('rsvp_success_attending')(extra);
-      nameInput.value = '';
-      btn.disabled = false;
-      btn.textContent = t('confirm_rsvp');
-      closeAttendOverlay();
-    } catch(e) {
-      statusEl.textContent = t('rsvp_error');
-      btn.disabled = false;
-      btn.textContent = t('confirm_rsvp');
-    }
-    writing = false;
-  }
-
-  function handleAttend() {
-    const nameInput = document.getElementById('rsvpName');
-    const statusEl = document.getElementById('rsvpStatus');
-    const name = nameInput.value.trim();
-    if (!name) {
-      nameInput.focus();
-      statusEl.textContent = t('rsvp_no_name');
-      return;
-    }
-    statusEl.textContent = '';
-    openAttendOverlay();
+    btnAttend.disabled = false;
+    btnDecline.disabled = false;
+    const s = document.getElementById('btnSpinner');
+    if (s) s.remove();
   }
 </script>
 
@@ -2181,6 +1984,7 @@
       raffle_sub1: "Each pack of diapers = one raffle entry. More packs, more chances to win!",
       raffle_sub2: "Any diaper size welcome.",
       footer_hosted: 'Hosted with love by <em>Cynthia &amp; Adrian</em>',
+      footer_evelyn: "Baby Evelyn is on her way — we can't wait to celebrate!",
       guests_attending: function(n) { return n === 1 ? '1 Guest Attending' : n + ' Guests Attending'; },
       guest_n_placeholder: function(n) { return 'Guest ' + n + ' name'; },
       guest_n_label: function(n) { return 'Guest ' + n + ' name (optional)'; },
@@ -2234,6 +2038,7 @@
       raffle_sub1: "Cada paquete de pañales = una entrada a la rifa. ¡Más paquetes, más oportunidades!",
       raffle_sub2: "Se aceptan todas las tallas de pañales.",
       footer_hosted: 'Con mucho amor de <em>Cynthia &amp; Adrian</em>',
+      footer_evelyn: "¡La bebé Evelyn está en camino — no podemos esperar para celebrar!",
       guests_attending: function(n) { return n === 1 ? '1 Invitada Confirmada' : n + ' Invitadas Confirmadas'; },
       guest_n_placeholder: function(n) { return 'Nombre del invitado ' + n; },
       guest_n_label: function(n) { return 'Nombre del invitado ' + n + ' (opcional)'; },
