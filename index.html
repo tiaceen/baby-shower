@@ -1782,7 +1782,9 @@
       });
       renderGuests(guests);
     } catch(e) {
-      renderGuests([]);
+      //renderGuests([]);
+      console.error('RSVP error:', e);
+      statusEl.textContent = t('rsvp_error');
     }
   }
 
