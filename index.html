@@ -1782,9 +1782,8 @@
       });
       renderGuests(guests);
     } catch(e) {
-      //renderGuests([]);
-      console.error('RSVP error:', e);
-      statusEl.textContent = t('rsvp_error');
+      console.error('Guest list error:', e);
+      renderGuests([]);
     }
   }
 
@@ -1910,9 +1909,8 @@
       }
       nameInput.value = '';
       document.getElementById('rsvpEmail').value = '';
-      partySize = 1;
-      adjustParty(0);
     } catch(e) {
+      console.error('RSVP error:', e);
       statusEl.textContent = t('rsvp_error');
     }
 
@@ -2388,7 +2386,10 @@
     tbody.innerHTML = '<tr><td colspan="8" class="adm-empty">Loading…</td></tr>';
     document.getElementById('admStatus').textContent = '';
     try {
-      var docs = getRsvpData();
+      var res = await fetch(SCRIPT_URL);
+      if (!res.ok) throw new Error('fetch failed');
+      var data = await res.json();
+      var docs = data.guests || [];
       // sort newest first
       docs.sort(function(a, b) {
         var ta = a.updatedAt || a.submittedAt || 0;
