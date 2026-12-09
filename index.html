@@ -1778,7 +1778,7 @@
       if (!res.ok) throw new Error('fetch failed');
       const data = await res.json();
       var guests = (data.guests || []).map(function(g) {
-        return { name: g.name, status: g.status, guests: parseInt(g.guests) || 1 };
+        return { name: String(g.name == null ? '' : g.name), status: String(g.status || '').toLowerCase(), guests: parseInt(g.guests) || 0 };
       });
       window._sheetGuests = guests;
       renderGuests(guests);
@@ -1809,8 +1809,8 @@
     if (!json.ok) throw new Error(json.error || 'No ok flag: ' + raw.slice(0, 120));
 
     // Add to local list for immediate display
-    var key = newEntry.name.toLowerCase().trim();
-    var idx = localRsvps.findIndex(function(r) { return r.name.toLowerCase().trim() === key; });
+    var key = String(newEntry.name || '').toLowerCase().trim();
+    var idx = localRsvps.findIndex(function(r) { return String(r.name || '').toLowerCase().trim() === key; });
     if (idx >= 0) localRsvps[idx] = newEntry; else localRsvps.push(newEntry);
   }
 
@@ -1824,8 +1824,8 @@
     // Merge with local RSVPs for instant feedback after submitting
     var merged = rsvps.slice();
     localRsvps.forEach(function(local) {
-      var key = local.name.toLowerCase().trim();
-      var idx = merged.findIndex(function(r) { return r.name.toLowerCase().trim() === key; });
+      var key = String(local.name || '').toLowerCase().trim();
+      var idx = merged.findIndex(function(r) { return String(r.name || '').toLowerCase().trim() === key; });
       if (idx >= 0) merged[idx] = local; else merged.push(local);
     });
     const namesEl = document.getElementById('guestNames');
