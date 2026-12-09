@@ -1006,7 +1006,7 @@
 <div id="tapOpenBtn" style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:100;background:inherit;pointer-events:none;">
   <h1 style="font-family:'Cormorant Garamond',serif;font-size:32px;letter-spacing:0.08em;color:#7a5550;margin:0;text-align:center;pointer-events:none;font-weight:400;" data-i18n="opening_header">Our little one is on the way</h1>
   <p style="font-family:'Alata',sans-serif;font-size:clamp(14px,4vw,22px);font-weight:300;letter-spacing:0.1em;color:#7a5550;margin:0;text-align:center;pointer-events:none;" data-i18n="opening_subheader">You are invited to celebrate Cynthia's baby shower</p>
-  <div id="envelopeClickable" style="width:min(350px,100%);opacity:0.9;transition:transform 0.3s ease;cursor:pointer;pointer-events:auto;filter:drop-shadow(0 2px 16px rgba(58,37,32,0.10));style="animation:envPulse 3s ease-in-out infinite;" onmouseover="this.style.animationPlayState='paused';this.style.transform='rotate(-2deg) scale(1.05)'" onmouseout="this.style.animationPlayState='running';this.style.transform=''"><img src="envelope-graphic.png" alt="envelope" style="width:100%;display:block;"></div>
+  <div id="envelopeClickable" style="width:min(350px,100%);opacity:0.9;transition:transform 0.3s ease;cursor:pointer;pointer-events:auto;filter:drop-shadow(0 2px 16px rgba(58,37,32,0.10));" onmouseover="this.style.transform='rotate(-2deg) scale(1.05)'" onmouseout="this.style.transform=''"><img src="envelope-graphic.png" alt="envelope" style="width:100%;display:block;"></div>
 
   <button style="font-family:'Jost',sans-serif;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;background:rgba(255,249,247,0.9);border:1.5px solid #d4917f;border-radius:999px;padding:12px 28px;color:#7a5550;cursor:pointer;backdrop-filter:blur(4px);box-shadow:0 2px 16px rgba(58,37,32,0.10);pointer-events:auto;transition:background 0.25s ease,transform 0.25s ease,box-shadow 0.25s ease;animation:btnBob 2.5s ease-in-out infinite;" onmouseover="this.style.animationPlayState='paused';this.style.background='#efd3c8';this.style.transform='scale(1.04)';this.style.boxShadow='0 4px 24px rgba(58,37,32,0.18)';" onmouseout="this.style.animationPlayState='running';this.style.background='rgba(255,249,247,0.9)';this.style.transform='';this.style.boxShadow='0 2px 16px rgba(58,37,32,0.10)';" data-i18n="tap_to_open">Tap to Open ✦</button>
     <div id="countdownWidget" style="display:flex;gap:10px;align-items:flex-start;pointer-events:none;margin:20px 0 4px;">
@@ -1780,10 +1780,11 @@
       var guests = (data.guests || []).map(function(g) {
         return { name: g.name, status: g.status, guests: parseInt(g.guests) || 1 };
       });
+      window._sheetGuests = guests;
       renderGuests(guests);
     } catch(e) {
       console.error('Guest list error:', e);
-      renderGuests([]);
+      hideLoading();
     }
   }
 
@@ -1900,7 +1901,8 @@
 
     try {
       await saveRsvp(entry);
-      loadGuestsFromSheet();
+      renderGuests(window._sheetGuests || []);   // show the new name right away (merged with local entries)
+      setTimeout(loadGuestsFromSheet, 2000);     // then sync with the sheet
       if (status === 'attending') {
         const extra = guests > 1 ? tf('party_of')(guests) : '';
         statusEl.textContent = tf('rsvp_success_attending')(extra);
@@ -2153,8 +2155,6 @@
 <div class="envelope-bottom-peek" id="envelopePeek" aria-hidden="true">
   <div class="peek-body"></div>
 </div>
-
-
 
 </body>
 </html>
