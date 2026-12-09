@@ -1803,9 +1803,10 @@
     });
 
     const res = await fetch(SCRIPT_URL + '?' + params.toString());
-    if (!res.ok) throw new Error('save failed');
-    const json = await res.json();
-    if (!json.ok) throw new Error(json.error || 'save failed');
+    const raw = await res.text();
+    let json;
+    try { json = JSON.parse(raw); } catch(e) { throw new Error('Bad reply: ' + raw.slice(0, 120)); }
+    if (!json.ok) throw new Error(json.error || 'No ok flag: ' + raw.slice(0, 120));
 
     // Add to local list for immediate display
     var key = newEntry.name.toLowerCase().trim();
@@ -1913,7 +1914,7 @@
       document.getElementById('rsvpEmail').value = '';
     } catch(e) {
       console.error('RSVP error:', e);
-      statusEl.textContent = t('rsvp_error');
+      statusEl.textContent = t('rsvp_error') + ' (' + e.message + ')';
     }
 
     writing = false;
